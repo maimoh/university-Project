@@ -1,0 +1,129 @@
+import * as dbService from "../../DB/db.service.js";
+import { UserModel } from "../../DB/Models/User.model.js";
+
+import * as hashSecurity from "../../utils/security/hash.security.js";
+import * as crypto from "../../utils/security/crypto.security.js";
+import * as token from "../../utils/security/token.security.js";
+
+import isUniversityEmail from "../../utils/universityEmailValidator.js";
+
+
+// 1. Signup
+export const signup = async ({
+  firstName,
+  lastName,
+  password,
+  email,
+  phone
+}) => {
+
+  // Check University Email
+  if (!isUniversityEmail(email)) {
+    throw new Error("Please use a valid university email", {
+      cause: 400
+    });
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+
+  // Check User Exist
+  const checkUserExist = await dbService.findOne({
+    model: UserModel,
+    filter: { email: normalizedEmail },
+    select: "_id"
+  });
+
+  if (checkUserExist) {
+    throw new Error("Email already exists", { cause: 409 });
+  }
+
+  // Hash Password
+  const hashPassword = await hashSecurity.generateHash({
+    plainText: password,
+    saltRounds: 12
+  });
+
+  // Encrypt Phone
+  const encryptPhone = phone
+    ? crypto.aesEncrypt(phone)
+    : undefined;
+
+  // Create User
+  const user = await dbService.create({
+    model: UserModel,
+    data: {
+      firstName,
+      lastName,
+      password: hashPassword,
+      email: normalizedEmail,
+      phone: encryptPhone
+    }
+  });
+
+  // Prepare Response
+  const userData = user.toObject();
+
+  // Remove Password
+  delete userData.password;
+
+  // Return Original Phone In Response
+  if (userData.phone) {
+    userData.phone = phone;
+  }
+
+  return userData;
+};
+
+
+// 2. Login
+export const login = async ({
+  email,
+  password
+}) => {
+
+  const normalizedEmail = email.trim().toLowerCase();
+
+  // Find User
+  const user = await dbService.findOne({
+    model: UserModel,
+    filter: { email: normalizedEmail },
+    select: "password _id"
+  });
+
+  if (!user) {
+    throw new Error("Invalid login credentials", {
+      cause: 401
+    });
+  }
+
+  // Compare Password
+  const match = await hashSecurity.compareHash({
+    plainText: password,
+    hashPassword: user.password
+  });
+
+  if (!match) {
+    throw new Error("Invalid login credentials", {
+      cause: 401
+    });
+  }
+
+  // Create Access Token
+  const access_token = await token.createToken({
+    payload: {
+      _id: user._id
+    }
+  });
+
+  // Create Refresh Token
+  const refresh_token = await token.refreshToken({
+    payload: {
+      _id: user._id
+    }
+  });
+
+  return {
+    access_token,
+    refresh_token
+  };
+};
