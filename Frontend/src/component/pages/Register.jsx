@@ -4,6 +4,8 @@ import { authApi } from "../../api";
 
 const UNIVERSITY_EMAIL_PATTERN =
   "[^@\\s]+@(std\\.sci\\.cu\\.edu\\.eg|cu\\.edu\\.eg|eng\\.cu\\.edu\\.eg|alexu\\.edu\\.eg|mans\\.edu\\.eg)";
+const PHONE_PATTERN = /^01[0125]\d{8}$/;
+const PHONE_INPUT_PATTERN = "01[0125][0-9]{8}";
 
 export default function Register() {
   const [validated, setValidated] = useState(false);
@@ -38,6 +40,12 @@ export default function Register() {
     setErrorMessage("");
     setSuccessMessage("");
 
+    const phone = formData.phone;
+    if (phone && !PHONE_PATTERN.test(phone)) {
+      setErrorMessage("Enter an 11-digit Egyptian mobile number, e.g. 01012345678.");
+      return;
+    }
+
     if (!form.checkValidity()) {
       return;
     }
@@ -47,7 +55,7 @@ export default function Register() {
     try {
       const response = await authApi.signup({
         ...formData,
-        phone: formData.phone.trim() || undefined,
+        phone: phone.trim() || undefined,
       });
 
       setSuccessMessage(
@@ -106,6 +114,7 @@ export default function Register() {
                 className="form-control"
                 id="firstName"
                 name="firstName"
+                autoComplete="given-name"
                 value={formData.firstName}
                 onChange={handleChange}
                 minLength={2}
@@ -124,6 +133,7 @@ export default function Register() {
                 className="form-control"
                 id="lastName"
                 name="lastName"
+                autoComplete="family-name"
                 value={formData.lastName}
                 onChange={handleChange}
                 minLength={2}
@@ -142,6 +152,7 @@ export default function Register() {
                 className="form-control"
                 id="university"
                 name="university"
+                autoComplete="organization"
                 value={formData.university}
                 onChange={handleChange}
                 required
@@ -160,6 +171,7 @@ export default function Register() {
                 className="form-control"
                 id="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
@@ -180,6 +192,7 @@ export default function Register() {
                 className="form-control"
                 id="password"
                 name="password"
+                autoComplete="new-password"
                 value={formData.password}
                 onChange={handleChange}
                 required
@@ -199,9 +212,18 @@ export default function Register() {
                 className="form-control"
                 id="phone"
                 name="phone"
+                autoComplete="tel"
+                inputMode="numeric"
+                pattern={PHONE_INPUT_PATTERN}
+                minLength={11}
+                maxLength={11}
+                title="Enter an 11-digit Egyptian mobile number, e.g. 01012345678."
                 value={formData.phone}
                 onChange={handleChange}
               />
+              <div className="invalid-feedback">
+                Enter 11 digits in the Egyptian mobile format, e.g. 01012345678.
+              </div>
             </div>
 
             {errorMessage && (

@@ -29,6 +29,37 @@ export const refreshToken = async ({
   return jwt.sign(payload, sign, options);
 };
 
+export const verifyRefreshToken = async (refreshTokenValue) => {
+  if (typeof refreshTokenValue !== "string" || !refreshTokenValue.trim()) {
+    throw new Error("Refresh token is required", { cause: 401 });
+  }
+
+  let decoded;
+
+  try {
+    decoded = jwt.verify(
+      refreshTokenValue,
+      process.env.REFRESH_TOKEN_SECRET
+    );
+  } catch (error) {
+    if (
+      ["TokenExpiredError", "JsonWebTokenError", "NotBeforeError"].includes(
+        error.name
+      )
+    ) {
+      throw new Error("Invalid or expired refresh token", { cause: 401 });
+    }
+
+    throw error;
+  }
+
+  if (!decoded?._id) {
+    throw new Error("Invalid refresh token payload", { cause: 401 });
+  }
+
+  return decoded;
+};
+
 
 // Authentication Middleware
 export const protect = asyncHandler(async (req, res, next) => {
@@ -45,10 +76,26 @@ export const protect = asyncHandler(async (req, res, next) => {
   }
 
   // Verify Token
-  const decoded = jwt.verify(
-    accessToken,
-    process.env.ACCESS_TOKEN_SECRET
-  );
+  let decoded;
+
+  try {
+    decoded = jwt.verify(
+      accessToken,
+      process.env.ACCESS_TOKEN_SECRET
+    );
+  } catch (error) {
+    if (
+      ["TokenExpiredError", "JsonWebTokenError", "NotBeforeError"].includes(
+        error.name
+      )
+    ) {
+      return next(new Error("Invalid or expired access token", {
+        cause: 401
+      }));
+    }
+
+    return next(error);
+  }
 
   if (!decoded?._id) {
     return next(new Error("Invalid token payload", {

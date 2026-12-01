@@ -1,12 +1,35 @@
 
 import { useEffect, useState } from "react";
-import { usersApi } from "../../api";
+import { useNavigate, useOutletContext } from "react-router";
 import "./profile.css";
 
+const EMPTY_USER = {
+  name: "",
+  email: "",
+  phone: "",
+  university: "",
+  bio: "",
+};
+
+const asString = (value) => typeof value === "string" ? value : "";
+
+const toProfileFields = (profile) => {
+  const firstName = asString(profile?.firstName).trim();
+  const lastName = asString(profile?.lastName).trim();
+  const name = [firstName, lastName].filter(Boolean).join(" ");
+
+  return {
+    name: name || asString(profile?.name),
+    email: asString(profile?.email),
+    phone: asString(profile?.phone),
+    university: asString(profile?.university),
+    bio: asString(profile?.bio || profile?.aboutMe),
+  };
+};
+
 function Profile() {
-  const [user, setUser] = useState(null);
-  const [profileLoading, setProfileLoading] = useState(true);
-  const [profileError, setProfileError] = useState("");
+  const { currentUser, userLoading } = useOutletContext();
+  const [user, setUser] = useState(EMPTY_USER);
 
   const [products, setProducts] = useState(() => {
     try {
@@ -16,48 +39,39 @@ function Profile() {
     }
   });
 
+  const [showProfileForm, setShowProfileForm] = useState(false);
   const [showProductForm, setShowProductForm] = useState(false);
   const [activeTab, setActiveTab] = useState("Profile");
-
+  const [editingProductId, setEditingProductId] = useState(null);
+  const [savedProfile, setSavedProfile] = useState(null);
   const [productForm, setProductForm] = useState({
     name: "",
     category: "",
     price: "",
     description: "",
   });
-
-  useEffect(() => {
-    let isMounted = true;
-
-    usersApi.getProfile()
-      .then((response) => {
-        if (isMounted) {
-          setUser(response.data.data.user);
-        }
-      })
-      .catch((error) => {
-        if (isMounted) {
-          setProfileError(
-            error.response?.data?.error_message ||
-              error.response?.data?.message ||
-              "Unable to load your profile. Please log in and try again."
-          );
-        }
-      })
-      .finally(() => {
-        if (isMounted) {
-          setProfileLoading(false);
-        }
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const navigate = useNavigate();
 
   useEffect(() => {
     localStorage.setItem("unitrade_products", JSON.stringify(products));
   }, [products]);
+
+  const displayUser =
+    savedProfile || (currentUser ? toProfileFields(currentUser) : user);
+  const hasProfile = Object.values(displayUser).some(
+    (value) => value.trim() !== ""
+  );
+
+  function handleUserChange(e) {
+    const { name, value } = e.target;
+    setUser((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function saveProfile(e) {
+    e.preventDefault();
+    setSavedProfile(user);
+    setShowProfileForm(false);
+  }
 
   function handleProductChange(e) {
     const { name, value } = e.target;
@@ -86,6 +100,40 @@ function Profile() {
 
   function deleteProduct(id) {
     setProducts((prev) => prev.filter((product) => product.id !== id));
+
+  }
+  ///////////////////////////////////////////////
+  function editProduct(product) {
+    setProductForm({
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      description: product.description,
+    });
+
+    setEditingProductId(product.id);
+    setShowProductForm(true);
+  }
+  function updateProduct(e) {
+    e.preventDefault();
+
+    setProducts((prev) =>
+      prev.map((product) =>
+        product.id === editingProductId
+          ? { ...product, ...productForm }
+          : product
+      )
+    );
+
+    setProductForm({
+      name: "",
+      category: "",
+      price: "",
+      description: "",
+    });
+
+    setEditingProductId(null);
+    setShowProductForm(false);
   }
 
   return (
@@ -98,9 +146,8 @@ function Profile() {
             <button
               key={tab}
               type="button"
-              className={`up-nav-button ${
-                activeTab === tab ? "active" : ""
-              }`}
+              className={`up-nav-button ${activeTab === tab ? "active" : ""
+                }`}
               onClick={() => setActiveTab(tab)}
             >
               {tab}
@@ -115,46 +162,56 @@ function Profile() {
         </header>
 
         {activeTab === "Profile" && (
-          profileLoading ? (
+          userLoading ? (
             <p role="status">Loading profile...</p>
-          ) : profileError ? (
-            <div className="alert alert-danger" role="alert">
-              {profileError}
-            </div>
-          ) : user ? (
+          ) : !currentUser ? (
+            <p role="alert">Profile information could not be loaded.</p>
+          ) : (
             <section className="up-profile-section">
               <div className="up-profile-card">
                 <div className="up-avatar">
-                  {user.firstName?.charAt(0).toUpperCase() || "?"}
+                  {displayUser.name
+                    ? displayUser.name.charAt(0).toUpperCase()
+                    : "?"}
                 </div>
 
-                <h2>
-                  {[user.firstName, user.lastName].filter(Boolean).join(" ")}
-                </h2>
-                <p>{user.university}</p>
+                <h2>{displayUser.name || "Your Name"}</h2>
+                <p>{displayUser.university || "Your University"}</p>
+
+                <button
+                  type="button"
+                  className="up-primary-button"
+                  onClick={() => {
+                    setUser(displayUser);
+                    setShowProfileForm(true);
+                  }}
+                >
+                  {hasProfile ? "Edit Profile" : "Complete Profile"}
+                </button>
               </div>
 
               <div className="up-details-card">
                 <h2>Personal Information</h2>
 
                 <p>
-                  <strong>First name:</strong> {user.firstName}
+                  <strong>Name:</strong> {displayUser.name || "Not added yet"}
                 </p>
                 <p>
-                  <strong>Last name:</strong> {user.lastName}
+                  <strong>Email:</strong> {displayUser.email || "Not added yet"}
                 </p>
                 <p>
-                  <strong>Email:</strong> {user.email}
+                  <strong>Phone:</strong> {displayUser.phone || "Not added yet"}
                 </p>
                 <p>
-                  <strong>Phone:</strong> {user.phone || "Not provided"}
+                  <strong>University:</strong>{" "}
+                  {displayUser.university || "Not added yet"}
                 </p>
                 <p>
-                  <strong>University:</strong> {user.university}
+                  <strong>About Me:</strong> {displayUser.bio || "Not added yet"}
                 </p>
               </div>
             </section>
-          ) : null
+          )
         )}
 
         {activeTab === "My Listings" && (
@@ -192,6 +249,20 @@ function Profile() {
                     >
                       Delete
                     </button>
+                    <button
+                      type="button"
+                      className="up-primary-button"
+                      onClick={() => editProduct(product)}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary me-2"
+                      onClick={() => navigate(`/product/${product.id}`)}
+                    >
+                      View Details
+                    </button>
                   </div>
                 ))}
               </div>
@@ -214,6 +285,83 @@ function Profile() {
         )}
       </main>
 
+      {/* PROFILE MODAL */}
+      {showProfileForm && (
+        <div
+          className="up-modal-overlay"
+          onClick={() => setShowProfileForm(false)}
+        >
+          <div
+            className="up-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="up-close-button"
+              onClick={() => setShowProfileForm(false)}
+            >
+              ×
+            </button>
+
+            <h2>Complete Your Profile</h2>
+            <p className="up-modal-description">
+              Enter your personal information.
+            </p>
+
+            <form onSubmit={saveProfile}>
+              <label>Full Name</label>
+              <input
+                type="text"
+                name="name"
+                value={user.name}
+                onChange={handleUserChange}
+                placeholder="Enter your name"
+              />
+
+              <label>Email</label>
+              <input
+                type="email"
+                name="email"
+                value={user.email}
+                onChange={handleUserChange}
+                placeholder="Enter your email"
+              />
+
+              <label>Phone Number</label>
+              <input
+                type="tel"
+                name="phone"
+                value={user.phone}
+                onChange={handleUserChange}
+                placeholder="Enter your phone number"
+              />
+
+              <label>University</label>
+              <input
+                type="text"
+                name="university"
+                value={user.university}
+                onChange={handleUserChange}
+                placeholder="Enter your university"
+              />
+
+              <label>About Me</label>
+              <textarea
+                name="bio"
+                value={user.bio}
+                onChange={handleUserChange}
+                placeholder="Tell us about yourself"
+                rows="3"
+              />
+
+              <button type="submit" className="up-primary-button up-save-button">
+                Save Profile
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* ADD PRODUCT MODAL */}
       {showProductForm && (
         <div
@@ -232,9 +380,10 @@ function Profile() {
               ×
             </button>
 
-            <h2>Add New Product</h2>
-
-            <form onSubmit={addProduct}>
+            {/*<h2>Add New Product</h2>
+            <form onSubmit={addProduct}>*/}
+            <h2>{editingProductId ? "Edit Product" : "Add New Product"}</h2>
+            <form onSubmit={editingProductId ? updateProduct : addProduct}>
               <label>Product Name</label>
               <input
                 type="text"
@@ -276,7 +425,7 @@ function Profile() {
               />
 
               <button type="submit" className="up-primary-button up-save-button">
-                Add Product
+                {editingProductId ? "Update Product" : "Add Product"}
               </button>
             </form>
           </div>
@@ -284,6 +433,10 @@ function Profile() {
       )}
     </div>
   );
+
+
+
+
 }
 
 export default Profile;

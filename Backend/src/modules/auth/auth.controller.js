@@ -53,3 +53,16 @@ export const login = asyncHandler(async (req, res, next) => {
     200
   );
 });
+
+export const refreshToken = asyncHandler(async (req, res, next) => {
+  const { refresh_token } = req.body;
+
+  const tokens = await authService.refreshAccessToken({ refresh_token });
+
+  return succsesfulResopnse(
+    "Access token refreshed successfully",
+    tokens,
+    res,
+    200
+  );
+});

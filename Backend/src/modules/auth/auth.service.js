@@ -6,6 +6,7 @@ import * as crypto from "../../utils/security/crypto.security.js";
 import * as token from "../../utils/security/token.security.js";
 
 import isUniversityEmail from "../../utils/universityEmailValidator.js";
+import isValidPhoneNumber from "../../utils/phoneValidator.js";
 
 
 // 1. Signup
@@ -17,6 +18,20 @@ export const signup = async ({
   email,
   phone
 }) => {
+
+  if (
+    phone !== undefined &&
+    phone !== null &&
+    (typeof phone !== "string" ||
+      (phone.trim() !== "" && !isValidPhoneNumber(phone)))
+  ) {
+    throw new Error("Please use a valid Egyptian mobile phone number", {
+      cause: 400
+    });
+  }
+
+  const normalizedPhone =
+    typeof phone === "string" ? phone.trim() : undefined;
 
   // Check University Email
   if (!isUniversityEmail(email)) {
@@ -45,8 +60,8 @@ export const signup = async ({
   });
 
   // Encrypt Phone
-  const encryptPhone = phone
-    ? crypto.aesEncrypt(phone)
+  const encryptPhone = normalizedPhone
+    ? crypto.aesEncrypt(normalizedPhone)
     : undefined;
 
   // Create User
@@ -70,7 +85,7 @@ export const signup = async ({
 
   // Return Original Phone In Response
   if (userData.phone) {
-    userData.phone = phone;
+    userData.phone = normalizedPhone;
   }
 
   return userData;
@@ -128,4 +143,27 @@ export const login = async ({
     access_token,
     refresh_token
   };
+};
+
+export const refreshAccessToken = async ({ refresh_token }) => {
+  const decoded = await token.verifyRefreshToken(refresh_token);
+  const user = await dbService.findOne({
+    model: UserModel,
+    filter: { _id: decoded._id },
+    select: "_id"
+  });
+
+  if (!user) {
+    throw new Error("The user belonging to this token no longer exists", {
+      cause: 401
+    });
+  }
+
+  const access_token = await token.createToken({
+    payload: {
+      _id: user._id
+    }
+  });
+
+  return { access_token };
 };

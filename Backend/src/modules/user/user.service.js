@@ -5,6 +5,7 @@ import * as hashSecurity from "../../utils/security/hash.security.js";
 import * as crypto from "../../utils/security/crypto.security.js";
 import * as token from "../../utils/security/token.security.js";
 import isUniversityEmail from "../../utils/universityEmailValidator.js";
+import isValidPhoneNumber from "../../utils/phoneValidator.js";
 
 
 // 1. Signup
@@ -16,6 +17,20 @@ export const signup = async ({
   email,
   phone
 }) => {
+
+  if (
+    phone !== undefined &&
+    phone !== null &&
+    (typeof phone !== "string" ||
+      (phone.trim() !== "" && !isValidPhoneNumber(phone)))
+  ) {
+    throw new Error("Please use a valid Egyptian mobile phone number", {
+      cause: 400
+    });
+  }
+
+  const normalizedPhone =
+    typeof phone === "string" ? phone.trim() : undefined;
 
   // Check University Email
   if (!isUniversityEmail(email)) {
@@ -44,8 +59,8 @@ export const signup = async ({
   });
 
   // Encrypt Phone
-  const encryptPhone = phone
-    ? crypto.aesEncrypt(phone)
+  const encryptPhone = normalizedPhone
+    ? crypto.aesEncrypt(normalizedPhone)
     : undefined;
 
   const user = await dbService.create({
@@ -65,7 +80,7 @@ export const signup = async ({
   delete userData.password;
 
   if (userData.phone) {
-    userData.phone = phone;
+    userData.phone = normalizedPhone;
   }
 
   return userData;

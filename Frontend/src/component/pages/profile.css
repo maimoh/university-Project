@@ -119,12 +119,12 @@
 }
 
 .up-primary-button {
-  background: #247bfa;
+  background: #6ea3f3;
   color: white;
   border: none;
   padding: 12px 20px;
-  border-radius: 7px;
-  font-size: 15px;
+  border-radius: 5px;
+  font-size: 30px;
   cursor: pointer;
 }
 

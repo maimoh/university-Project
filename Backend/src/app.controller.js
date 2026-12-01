@@ -53,9 +53,9 @@ export const bootstrap = async () => {
 
   // 404 Not Found
   app.use((req, res, next) => {
-    next(new Error(`Route not found: ${req.originalUrl}`, {
-      cause: 404
-    }));
+    const error = new Error(`Route not found: ${req.originalUrl}`);
+    error.statusCode = 404;
+    next(error);
   });
 
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { authApi } from "../../api";
 
 const UNIVERSITY_EMAIL_PATTERN =
@@ -7,6 +7,7 @@ const UNIVERSITY_EMAIL_PATTERN =
 
 export default function Login() {
    const navigate = useNavigate()
+   const location = useLocation();
    const [validated, setValidated] = useState(false);
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
@@ -14,7 +15,7 @@ export default function Login() {
    const [isSubmitting, setIsSubmitting] = useState(false);
 
    function goToRegister(){
-    navigate('/')
+    navigate('/register')
   }
 
   async function handleSubmit(event) {
@@ -33,7 +34,7 @@ export default function Login() {
 
     try {
       await authApi.login({ email, password });
-      navigate('/Profile');
+      navigate(location.state?.from || '/profile', { replace: true });
     } catch (error) {
       setErrorMessage(
         error.response?.data?.error_message ||
