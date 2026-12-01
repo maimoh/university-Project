@@ -16,6 +16,11 @@ const userSchema = new mongoose.Schema({
     maxlength: [25, "Max length is 25 characters"],
     required: [true, "Last name is required"]
   },
+  university: {
+    type: String,
+    required: [true, "University is required"],
+    trim: true
+  },
   password: {
     type: String,
     required: [true, "The password is required"]

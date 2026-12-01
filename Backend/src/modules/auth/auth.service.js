@@ -12,6 +12,7 @@ import isUniversityEmail from "../../utils/universityEmailValidator.js";
 export const signup = async ({
   firstName,
   lastName,
+  university,
   password,
   email,
   phone
@@ -54,6 +55,7 @@ export const signup = async ({
     data: {
       firstName,
       lastName,
+      university,
       password: hashPassword,
       email: normalizedEmail,
       phone: encryptPhone

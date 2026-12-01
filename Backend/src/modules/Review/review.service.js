@@ -87,7 +87,7 @@ export const getListingReviews = async ({ listingId }) => {
     sort: { createdAt: -1 },
     populate: {
       path: "user",
-      select: "firstName lastName profileImage"
+      select: "firstName lastName profileImage university"
     }
   });
 

@@ -12,6 +12,7 @@ export const signup = asyncHandler(async (req, res, next) => {
   const {
     firstName,
     lastName,
+    university,
     password,
     email,
     phone
@@ -20,6 +21,7 @@ export const signup = asyncHandler(async (req, res, next) => {
   const user = await authService.signup({
     firstName,
     lastName,
+    university,
     password,
     email,
     phone

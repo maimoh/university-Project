@@ -1,23 +1,12 @@
 
-import React, { useEffect, useState } from "react";
-import "./Profile.css";
+import { useEffect, useState } from "react";
+import { usersApi } from "../../api";
+import "./profile.css";
 
 function Profile() {
-  const emptyUser = {
-    name: "",
-    email: "",
-    phone: "",
-    university: "",
-    bio: "",
-  };
-
- const [user, setUser] = useState({
-  name: "",
-  email: "",
-  phone: "",
-  university: "",
-  bio: "",
-});
+  const [user, setUser] = useState(null);
+  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileError, setProfileError] = useState("");
 
   const [products, setProducts] = useState(() => {
     try {
@@ -27,7 +16,6 @@ function Profile() {
     }
   });
 
-  const [showProfileForm, setShowProfileForm] = useState(false);
   const [showProductForm, setShowProductForm] = useState(false);
   const [activeTab, setActiveTab] = useState("Profile");
 
@@ -38,27 +26,38 @@ function Profile() {
     description: "",
   });
 
-  // useEffect(() => {
-  //   localStorage.setItem("unitrade_user", JSON.stringify(user));
-  // }, [user]);
+  useEffect(() => {
+    let isMounted = true;
+
+    usersApi.getProfile()
+      .then((response) => {
+        if (isMounted) {
+          setUser(response.data.data.user);
+        }
+      })
+      .catch((error) => {
+        if (isMounted) {
+          setProfileError(
+            error.response?.data?.error_message ||
+              error.response?.data?.message ||
+              "Unable to load your profile. Please log in and try again."
+          );
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setProfileLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("unitrade_products", JSON.stringify(products));
   }, [products]);
-
-  const hasProfile = Object.values(user).some(
-    (value) => value.trim() !== ""
-  );
-
-  function handleUserChange(e) {
-    const { name, value } = e.target;
-    setUser((prev) => ({ ...prev, [name]: value }));
-  }
-
-  function saveProfile(e) {
-    e.preventDefault();
-    setShowProfileForm(false);
-  }
 
   function handleProductChange(e) {
     const { name, value } = e.target;
@@ -116,45 +115,46 @@ function Profile() {
         </header>
 
         {activeTab === "Profile" && (
-          <section className="up-profile-section">
-            <div className="up-profile-card">
-              <div className="up-avatar">
-                {user.name ? user.name.charAt(0).toUpperCase() : "?"}
+          profileLoading ? (
+            <p role="status">Loading profile...</p>
+          ) : profileError ? (
+            <div className="alert alert-danger" role="alert">
+              {profileError}
+            </div>
+          ) : user ? (
+            <section className="up-profile-section">
+              <div className="up-profile-card">
+                <div className="up-avatar">
+                  {user.firstName?.charAt(0).toUpperCase() || "?"}
+                </div>
+
+                <h2>
+                  {[user.firstName, user.lastName].filter(Boolean).join(" ")}
+                </h2>
+                <p>{user.university}</p>
               </div>
 
-              <h2>{user.name || "Your Name"}</h2>
-              <p>{user.university || "Your University"}</p>
+              <div className="up-details-card">
+                <h2>Personal Information</h2>
 
-              <button
-                type="button"
-                className="up-primary-button"
-                onClick={() => setShowProfileForm(true)}
-              >
-                {hasProfile ? "Edit Profile" : "Complete Profile"}
-              </button>
-            </div>
-
-            <div className="up-details-card">
-              <h2>Personal Information</h2>
-
-              <p>
-                <strong>Name:</strong> {user.name || "Not added yet"}
-              </p>
-              <p>
-                <strong>Email:</strong> {user.email || "Not added yet"}
-              </p>
-              <p>
-                <strong>Phone:</strong> {user.phone || "Not added yet"}
-              </p>
-              <p>
-                <strong>University:</strong>{" "}
-                {user.university || "Not added yet"}
-              </p>
-              <p>
-                <strong>About Me:</strong> {user.bio || "Not added yet"}
-              </p>
-            </div>
-          </section>
+                <p>
+                  <strong>First name:</strong> {user.firstName}
+                </p>
+                <p>
+                  <strong>Last name:</strong> {user.lastName}
+                </p>
+                <p>
+                  <strong>Email:</strong> {user.email}
+                </p>
+                <p>
+                  <strong>Phone:</strong> {user.phone || "Not provided"}
+                </p>
+                <p>
+                  <strong>University:</strong> {user.university}
+                </p>
+              </div>
+            </section>
+          ) : null
         )}
 
         {activeTab === "My Listings" && (
@@ -213,83 +213,6 @@ function Profile() {
           </div>
         )}
       </main>
-
-      {/* PROFILE MODAL */}
-      {showProfileForm && (
-        <div
-          className="up-modal-overlay"
-          onClick={() => setShowProfileForm(false)}
-        >
-          <div
-            className="up-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="up-close-button"
-              onClick={() => setShowProfileForm(false)}
-            >
-              ×
-            </button>
-
-            <h2>Complete Your Profile</h2>
-            <p className="up-modal-description">
-              Enter your personal information.
-            </p>
-
-            <form onSubmit={saveProfile}>
-              <label>Full Name</label>
-              <input
-                type="text"
-                name="name"
-                value={user.name}
-                onChange={handleUserChange}
-                placeholder="Enter your name"
-              />
-
-              <label>Email</label>
-              <input
-                type="email"
-                name="email"
-                value={user.email}
-                onChange={handleUserChange}
-                placeholder="Enter your email"
-              />
-
-              <label>Phone Number</label>
-              <input
-                type="tel"
-                name="phone"
-                value={user.phone}
-                onChange={handleUserChange}
-                placeholder="Enter your phone number"
-              />
-
-              <label>University</label>
-              <input
-                type="text"
-                name="university"
-                value={user.university}
-                onChange={handleUserChange}
-                placeholder="Enter your university"
-              />
-
-              <label>About Me</label>
-              <textarea
-                name="bio"
-                value={user.bio}
-                onChange={handleUserChange}
-                placeholder="Tell us about yourself"
-                rows="3"
-              />
-
-              <button type="submit" className="up-primary-button up-save-button">
-                Save Profile
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* ADD PRODUCT MODAL */}
       {showProductForm && (

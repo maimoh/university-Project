@@ -1,4 +1,5 @@
 const allowedDomains = [
+  "std.sci.cu.edu.eg",
   "cu.edu.eg",
   "eng.cu.edu.eg",
   "alexu.edu.eg",

@@ -11,7 +11,7 @@ export const asyncHandler = (fn) => {
 }; 
 export const succsesfulResopnse = (message="Done", data={}, res, status=201) =>{
     return res.status(status).json({
-    message: "message",
+    message,
     data: data,
   });
 }

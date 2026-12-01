@@ -1,28 +1,49 @@
-import React from 'react'
-import { useNavigate } from 'react-router';
-import { useState } from 'react';
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { authApi } from "../../api";
+
+const UNIVERSITY_EMAIL_PATTERN =
+  "[^@\\s]+@(std\\.sci\\.cu\\.edu\\.eg|cu\\.edu\\.eg|eng\\.cu\\.edu\\.eg|alexu\\.edu\\.eg|mans\\.edu\\.eg)";
 
 export default function Login() {
    const navigate = useNavigate()
    const [validated, setValidated] = useState(false);
+   const [email, setEmail] = useState("");
+   const [password, setPassword] = useState("");
+   const [errorMessage, setErrorMessage] = useState("");
+   const [isSubmitting, setIsSubmitting] = useState(false);
 
    function goToRegister(){
     navigate('/')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const form = event.currentTarget;
 
     setValidated(true);
+    setErrorMessage("");
 
     if (!form.checkValidity()) {
       return;
     }
 
-    console.log("Form is valid!");
-    navigate('/Profile')
+    setIsSubmitting(true);
+
+    try {
+      await authApi.login({ email, password });
+      navigate('/Profile');
+    } catch (error) {
+      setErrorMessage(
+        error.response?.data?.error_message ||
+          error.response?.data?.message ||
+          error.message ||
+          "Unable to log in."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
   return (
     <>
@@ -62,12 +83,15 @@ export default function Login() {
                 type="email"
                 className="form-control"
                 id="email"
+                name="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 required
-                pattern="[^@\s]+@std\.sci\.cu\.edu\.eg"
+                pattern={UNIVERSITY_EMAIL_PATTERN}
                 placeholder="name@std.sci.cu.edu.eg"
               />
               <div className="invalid-feedback">
-                Please use your university email (@std.sci.cu.edu.eg).
+                Use an accepted university email domain.
               </div>
             </div>
 
@@ -79,6 +103,9 @@ export default function Login() {
                 type="password"
                 className="form-control"
                 id="password"
+                name="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
                 required
                 minLength={8}
               />
@@ -87,12 +114,19 @@ export default function Login() {
               </div>
             </div>
 
+            {errorMessage && (
+              <div className="col-12" role="alert">
+                <div className="alert alert-danger mb-0">{errorMessage}</div>
+              </div>
+            )}
+
             <div className="col-12">
               <button
                 className="btn btn-primary w-100"
                 type="submit"
+                disabled={isSubmitting}
               >
-                Sign In
+                {isSubmitting ? "Signing in..." : "Sign In"}
               </button>
             </div>
 
