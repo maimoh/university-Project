@@ -1,18 +1,18 @@
-import { categories } from "../../data/data";
-
-export default function CategoryFilter({ selected, onChange }) {
-  const toggle = (id) =>
-    onChange(selected.includes(id) ? selected.filter((c) => c !== id) : [...selected, id]);
-
+export default function CategoryFilter({ categories = [], selected, onChange }) {
   return (
-    <>
+    <div className="ut-category-filter">
       <h6>Category</h6>
-      {categories.map((c) => (
-        <label key={c.id} className="ut-check">
-          <input type="checkbox" checked={selected.includes(c.id)} onChange={() => toggle(c.id)} />
-          {c.label}
+      <label className="ut-check">
+        <input type="radio" name="listing-category" checked={!selected} onChange={() => onChange("")} />
+        All categories
+      </label>
+      {categories.map((category) => (
+        <label key={category._id} className="ut-check">
+          <input type="radio" name="listing-category" checked={selected === category._id} onChange={() => onChange(category._id)} />
+          {category.name}
         </label>
       ))}
-    </>
+      {!categories.length && <small className="text-muted">No active categories found.</small>}
+    </div>
   );
 }

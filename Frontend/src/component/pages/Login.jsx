@@ -1,105 +1,58 @@
-import React from 'react'
-import { useNavigate } from 'react-router';
-import { useState } from 'react';
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Login() {
-   const navigate = useNavigate()
-   const [validated, setValidated] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-   function goToRegister(){
-    navigate('/')
-  }
+  const handleChange = (event) => {
+    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+  };
 
-  function handleSubmit(event) {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-
-    const form = event.currentTarget;
-
-    setValidated(true);
-
-    if (!form.checkValidity()) {
-      return;
+    setError("");
+    setSubmitting(true);
+    try {
+      await login({ email: form.email.trim(), password: form.password });
+      navigate(location.state?.from?.pathname || "/home", { replace: true });
+    } catch (err) {
+      setError(err.message || "Unable to sign in. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
+  };
 
-    console.log("Form is valid!");
-    navigate('/Profile')
-  }
   return (
-    <>
-       <div className="container p-3">
-      <div className="section p-3 row flex-row-reverse">
-
-        <div className="bg-primary col-md-5 d-flex  justify-content-center align-items-center rounded-end-5">
-          <div className="inner">
-            <h2 className="text-white">Welcome to login</h2>
-            <p className="text-white-50 text-center">
-              Don't have account
-            </p>
-            <button className="btn btn-outline-light w-100" onClick={goToRegister}>
-              Sign up
-            </button>
+    <div className="auth-page container py-4">
+      <div className="auth-card row g-0">
+        <section className="auth-aside col-md-5">
+          <div>
+            <h1>Welcome back</h1>
+            <p>Sign in with your university account to continue to UniTrade.</p>
+            <p className="mb-2">Don't have an account?</p>
+            <Link className="btn btn-outline-light w-100" to="/register">Create account</Link>
           </div>
-        </div>
-
-        <div className="col-md-7 bg-white rounded-start-5">
-
-          <form
-            className={`row g-3 needs-validation p-5 ${
-              validated ? "was-validated" : ""
-            }`}
-            noValidate
-            onSubmit={handleSubmit}
-          >
-
-            <h4 className="text-center m-2">
-              Login Account
-            </h4>
-            <div className="col-md-12">
-              <label htmlFor="email" className="form-label">
-                University Email
-              </label>
-              <input
-                type="email"
-                className="form-control"
-                id="email"
-                required
-                pattern="[^@\s]+@std\.sci\.cu\.edu\.eg"
-                placeholder="name@std.sci.cu.edu.eg"
-              />
-              <div className="invalid-feedback">
-                Please use your university email (@std.sci.cu.edu.eg).
-              </div>
-            </div>
-
-            <div className="col-md-12">
-              <label htmlFor="password" className="form-label">
-                Password
-              </label>
-              <input
-                type="password"
-                className="form-control"
-                id="password"
-                required
-                minLength={8}
-              />
-              <div className="invalid-feedback">
-                Password must be at least 8 characters.
-              </div>
-            </div>
-
-            <div className="col-12">
-              <button
-                className="btn btn-primary w-100"
-                type="submit"
-              >
-                Sign In
-              </button>
-            </div>
-
+        </section>
+        <section className="auth-form-wrap col-md-7">
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <h2>Login Account</h2>
+            {error && <div className="alert alert-danger" role="alert">{error}</div>}
+            <label className="form-label" htmlFor="email">University Email</label>
+            <input className="form-control mb-3" id="email" name="email" type="email" autoComplete="email" required value={form.email} onChange={handleChange} placeholder="name@university.edu.eg" />
+            <label className="form-label" htmlFor="password">Password</label>
+            <input className="form-control mb-4" id="password" name="password" type="password" autoComplete="current-password" required value={form.password} onChange={handleChange} />
+            <button className="btn btn-primary w-100" type="submit" disabled={submitting}>
+              {submitting ? "Signing in..." : "Sign In"}
+            </button>
           </form>
-        </div>
+        </section>
       </div>
     </div>
-    </>
-  )
+  );
 }

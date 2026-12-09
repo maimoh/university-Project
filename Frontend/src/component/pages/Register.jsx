@@ -1,118 +1,97 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../../context/AuthContext";
+
+const initialForm = {
+  firstName: "",
+  lastName: "",
+  university: "",
+  email: "",
+  phone: "",
+  password: "",
+};
 
 export default function Register() {
-  const [validated, setValidated] = useState(false);
   const navigate = useNavigate();
+  const { register } = useAuth();
+  const [form, setForm] = useState(initialForm);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function goToLogin() {
-    navigate("/Login");
-  }
+  const handleChange = (event) => {
+    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+  };
 
-  function handleSubmit(event) {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-
-    const form = event.currentTarget;
-
-    setValidated(true);
-
-    if (!form.checkValidity()) {
-      return;
+    setError("");
+    setSubmitting(true);
+    try {
+      await register({
+        ...form,
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        university: form.university.trim(),
+        email: form.email.trim().toLowerCase(),
+        phone: form.phone.trim() || undefined,
+      });
+      navigate("/home", { replace: true });
+    } catch (err) {
+      setError(err.message || "Unable to create your account. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
-
-    console.log("Form is valid!");
-    navigate("/Profile");
-  }
+  };
 
   return (
-    <div className="container p-3">
-      <div className="section p-3 row">
-        <div className="bg-primary col-md-5 d-flex justify-content-center align-items-center rounded-start-5">
-          <div className="inner">
-            <h2 className="text-white">Get Started</h2>
-            <p className="text-white-50">Already have account?</p>
-            <button className="btn btn-outline-light w-100" onClick={goToLogin}>
-              Log in
-            </button>
+    <div className="auth-page container py-4">
+      <div className="auth-card row g-0">
+        <section className="auth-aside col-md-5">
+          <div>
+            <h1>Get Started</h1>
+            <p>Create your UniTrade account using an accepted university email.</p>
+            <p className="mb-2">Already have an account?</p>
+            <Link className="btn btn-outline-light w-100" to="/login">Log in</Link>
           </div>
-        </div>
-
-        <div className="col-md-7 bg-white rounded-end-5">
-          <form
-            className={`row g-3 needs-validation p-5 ${
-              validated ? "was-validated" : ""
-            }`}
-            noValidate
-            onSubmit={handleSubmit}
-          >
-            <h4 className="text-center m-2">Register Account</h4>
-
-            <div className="col-md-6">
-              <label htmlFor="firstName" className="form-label">
-                First name
-              </label>
-              <input
-                type="text"
-                className="form-control"
-                id="firstName"
-                required
-              />
-              <div className="valid-feedback">Looks good!</div>
-            </div>
-
-            <div className="col-md-6">
-              <label htmlFor="lastName" className="form-label">
-                Last name
-              </label>
-              <input
-                type="text"
-                className="form-control"
-                id="lastName"
-                required
-              />
-              <div className="valid-feedback">Looks good!</div>
-            </div>
-
-            <div className="col-md-12">
-              <label htmlFor="email" className="form-label">
-                University Email
-              </label>
-              <input
-                type="email"
-                className="form-control"
-                id="email"
-                required
-                pattern="[^@\s]+@std\.sci\.cu\.edu\.eg"
-                placeholder="name@std.sci.cu.edu.eg"
-              />
-              <div className="invalid-feedback">
-                Please use your university email (@std.sci.cu.edu.eg).
+        </section>
+        <section className="auth-form-wrap col-md-7">
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <h2>Register Account</h2>
+            {error && <div className="alert alert-danger" role="alert">{error}</div>}
+            <div className="row g-3">
+              <div className="col-sm-6">
+                <label className="form-label" htmlFor="firstName">First name</label>
+                <input className="form-control" id="firstName" name="firstName" minLength={2} maxLength={25} required value={form.firstName} onChange={handleChange} />
               </div>
-            </div>
-
-            <div className="col-md-12">
-              <label htmlFor="password" className="form-label">
-                Password
-              </label>
-              <input
-                type="password"
-                className="form-control"
-                id="password"
-                required
-                minLength={8}
-              />
-              <div className="invalid-feedback">
-                Password must be at least 8 characters.
+              <div className="col-sm-6">
+                <label className="form-label" htmlFor="lastName">Last name</label>
+                <input className="form-control" id="lastName" name="lastName" minLength={2} maxLength={25} required value={form.lastName} onChange={handleChange} />
               </div>
-            </div>
-
-            <div className="col-12">
-              <button className="btn btn-primary w-100" type="submit">
-                Sign up
-              </button>
+              <div className="col-12">
+                <label className="form-label" htmlFor="university">University</label>
+                <input className="form-control" id="university" name="university" required value={form.university} onChange={handleChange} />
+              </div>
+              <div className="col-12">
+                <label className="form-label" htmlFor="email">University Email</label>
+                <input className="form-control" id="email" name="email" type="email" autoComplete="email" required value={form.email} onChange={handleChange} placeholder="name@std.sci.cu.edu.eg" />
+                <small className="form-text">The Backend checks the email domain against its university allowlist.</small>
+              </div>
+              <div className="col-12">
+                <label className="form-label" htmlFor="phone">Mobile phone (optional)</label>
+                <input className="form-control" id="phone" name="phone" type="tel" pattern="01[0125][0-9]{8}" value={form.phone} onChange={handleChange} placeholder="01012345678" />
+              </div>
+              <div className="col-12">
+                <label className="form-label" htmlFor="password">Password</label>
+                <input className="form-control" id="password" name="password" type="password" minLength={8} autoComplete="new-password" required value={form.password} onChange={handleChange} />
+              </div>
+              <div className="col-12">
+                <button className="btn btn-primary w-100" type="submit" disabled={submitting}>
+                  {submitting ? "Creating account..." : "Sign up"}
+                </button>
+              </div>
             </div>
           </form>
-        </div>
+        </section>
       </div>
     </div>
   );

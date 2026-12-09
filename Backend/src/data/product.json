@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "prod_001",
+    "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+    "description": "نسخة مطبوعة بحالة ممتازة بدون أي تظليل، مناسبة لمواد هندسة البرمجيات.",
+    "price": 240,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-01-main.jpg",
+      "https://images.univmarket.example.com/books/book-01-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_002",
+    "title": "Introduction to Algorithms (CLRS) - 4th Edition",
+    "description": "المرجع الأساسي للخوارزميات وهياكل البيانات، غلاف مقوى بحالة جيدة جداً.",
+    "price": 380,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-02-main.jpg",
+      "https://images.univmarket.example.com/books/book-02-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_003",
+    "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+    "description": "كتاب Gang of Four الشهير، مفيد لمشاريع التخرج وتصميم الأنظمة.",
+    "price": 260,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-03-main.jpg",
+      "https://images.univmarket.example.com/books/book-03-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_004",
+    "title": "Artificial Intelligence: A Modern Approach (Russell & Norvig)",
+    "description": "كتاب الذكاء الاصطناعي الشامل، شبه جديد مع بعض الملاحظات الخفيفة بالقلم الرصاص.",
+    "price": 420,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-04-main.jpg",
+      "https://images.univmarket.example.com/books/book-04-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_005",
+    "title": "Operating System Concepts (Silberschatz)",
+    "description": "كتاب نظم التشغيل (كتاب الديناصورات)، طبعة واضحة ومجلدة.",
+    "price": 300,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-05-main.jpg",
+      "https://images.univmarket.example.com/books/book-05-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_006",
+    "title": "Computer Networking: A Top-Down Approach (Kurose & Ross)",
+    "description": "مرجع الشبكات الأساسي لطلاب حاسبات وهندسة، بحالة ممتازة.",
+    "price": 290,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-06-main.jpg",
+      "https://images.univmarket.example.com/books/book-06-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_007",
+    "title": "Database System Concepts",
+    "description": "كتاب قواعد البيانات، شامل SQL وتصميم الجداول، بحالة جيدة.",
+    "price": 250,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-07-main.jpg",
+      "https://images.univmarket.example.com/books/book-07-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_008",
+    "title": "Compilers: Principles, Techniques, and Tools (Dragon Book)",
+    "description": "كتاب المترجمات الشهير، مفيد لمادة Compiler Design و ANTLR.",
+    "price": 310,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-08-main.jpg",
+      "https://images.univmarket.example.com/books/book-08-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_009",
+    "title": "Discrete Mathematics and Its Applications (Kenneth Rosen)",
+    "description": "كتاب الرياضيات المتقطعة، محلول به أهم التمارين، بحالة جيدة.",
+    "price": 220,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-09-main.jpg",
+      "https://images.univmarket.example.com/books/book-09-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_010",
+    "title": "Calculus: Early Transcendentals (James Stewart)",
+    "description": "مرجع التفاضل والتكامل لطلاب إعدادي هندسة وكلية علوم، طباعة ملونة.",
+    "price": 350,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-10-main.jpg",
+      "https://images.univmarket.example.com/books/book-10-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_011",
+    "title": "Linear Algebra and Its Applications (Gilbert Strang)",
+    "description": "كتاب الجبر الخطي، ممتاز لفهم أساسيات تعلم الآلة والرسوميات.",
+    "price": 270,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-11-main.jpg",
+      "https://images.univmarket.example.com/books/book-11-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_012",
+    "title": "Cracking the Coding Interview (6th Edition)",
+    "description": "كتاب التحضير لمقابلات البرمجة وحل المشكلات، بحالة كالجديد تماماً.",
+    "price": 280,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/books/book-12-main.jpg",
+      "https://images.univmarket.example.com/books/book-12-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_013",
+    "title": "The Pragmatic Programmer",
+    "description": "نسخة جديدة غير مستعملة، كتاب أساسي لأي طالب برمجة.",
+    "price": 260,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/books/book-13-main.jpg",
+      "https://images.univmarket.example.com/books/book-13-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_014",
+    "title": "Deep Learning (Ian Goodfellow)",
+    "description": "مرجع التعلم العميق، مناسب لطلاب الفرقة الرابعة ومشاريع التخرج.",
+    "price": 390,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-14-main.jpg",
+      "https://images.univmarket.example.com/books/book-14-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_015",
+    "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+    "description": "كتاب عملي ممتاز لتعلم الآلة بلغة بايثون، بحالة ممتازة.",
+    "price": 340,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-15-main.jpg",
+      "https://images.univmarket.example.com/books/book-15-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_016",
+    "title": "Structure and Interpretation of Computer Programs (SICP)",
+    "description": "كتاب أساسيات علوم الحاسب، بحالة جيدة جداً.",
+    "price": 230,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-16-main.jpg",
+      "https://images.univmarket.example.com/books/book-16-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_017",
+    "title": "Head First Design Patterns",
+    "description": "أسلوب مبسط وممتع لفهم أنماط التصميم، طباعة نظيفة.",
+    "price": 250,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-17-main.jpg",
+      "https://images.univmarket.example.com/books/book-17-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_018",
+    "title": "Head First Java (3rd Edition)",
+    "description": "كتاب ممتاز لتعلم البرمجة كائنية التوجه بلغة جافا من الصفر.",
+    "price": 220,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-18-main.jpg",
+      "https://images.univmarket.example.com/books/book-18-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_019",
+    "title": "Effective Modern C++ (Scott Meyers)",
+    "description": "كتاب متقدم في لغة C++، مفيد للمسابقات البرمجية ICPC.",
+    "price": 210,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-19-main.jpg",
+      "https://images.univmarket.example.com/books/book-19-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_020",
+    "title": "Competitive Programmer's Handbook",
+    "description": "مطبوع ومجلد سلك، أفضل ملخص للتحضير لمسابقات البرمجة.",
+    "price": 120,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/books/book-20-main.jpg",
+      "https://images.univmarket.example.com/books/book-20-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_021",
+    "title": "University Physics with Modern Physics (Young & Freedman)",
+    "description": "مرجع الفيزياء الجامعية لطلاب العلوم والهندسة، بحالة جيدة.",
+    "price": 360,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-21-main.jpg",
+      "https://images.univmarket.example.com/books/book-21-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_022",
+    "title": "Organic Chemistry (Paula Yurkanis Bruice)",
+    "description": "كتاب الكيمياء العضوية لطلاب علوم وصيدلة، بحالة ممتازة.",
+    "price": 370,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-22-main.jpg",
+      "https://images.univmarket.example.com/books/book-22-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_023",
+    "title": "Principles of Economics (N. Gregory Mankiw)",
+    "description": "مرجع مبادئ الاقتصاد لطلاب تجارة واقتصاد وعلوم سياسية.",
+    "price": 280,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-23-main.jpg",
+      "https://images.univmarket.example.com/books/book-23-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_024",
+    "title": "Financial Accounting (Weygandt, Kimmel, Kieso)",
+    "description": "كتاب المحاسبة المالية باللغة الإنجليزية، بحالة جيدة.",
+    "price": 240,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-24-main.jpg",
+      "https://images.univmarket.example.com/books/book-24-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_025",
+    "title": "Engineering Mechanics: Statics & Dynamics (Hibbeler)",
+    "description": "كتاب الميكانيكا الهندسية لطلاب إعدادي هندسة، شامل الحلول.",
+    "price": 310,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-25-main.jpg",
+      "https://images.univmarket.example.com/books/book-25-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_026",
+    "title": "Digital Design (Morris Mano)",
+    "description": "مرجع التصميم المنطقي والدوائر الرقمية، بحالة ممتازة.",
+    "price": 230,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-26-main.jpg",
+      "https://images.univmarket.example.com/books/book-26-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_027",
+    "title": "Microelectronic Circuits (Sedra & Smith)",
+    "description": "كتاب الإلكترونيات الأساسي لطلاب هندسة اتصالات وإلكترونيات.",
+    "price": 350,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-27-main.jpg",
+      "https://images.univmarket.example.com/books/book-27-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_028",
+    "title": "Signals and Systems (Oppenheim)",
+    "description": "مرجع الإشارات والنظم، طباعة نظيفة وواضحة.",
+    "price": 290,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-28-main.jpg",
+      "https://images.univmarket.example.com/books/book-28-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_029",
+    "title": "Probability and Statistics for Engineers and Scientists (Walpole)",
+    "description": "كتاب الإحصاء والاحتمالات، مفيد جداً لطلاب علوم البيانات.",
+    "price": 260,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-29-main.jpg",
+      "https://images.univmarket.example.com/books/book-29-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_030",
+    "title": "Software Engineering (Ian Sommerville)",
+    "description": "مرجع هندسة البرمجيات، مفيد لمواد تحليل وتصميم النظم.",
+    "price": 275,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-30-main.jpg",
+      "https://images.univmarket.example.com/books/book-30-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_031",
+    "title": "Cryptography and Network Security (William Stallings)",
+    "description": "كتاب التشفير وأمن المعلومات، بحالة جيدة جداً.",
+    "price": 285,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-31-main.jpg",
+      "https://images.univmarket.example.com/books/book-31-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_032",
+    "title": "Computer Organization and Design (Patterson & Hennessy)",
+    "description": "كتاب تنظيم وعمارة الحاسب، طبعة حديثة وبحالة ممتازة.",
+    "price": 300,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-32-main.jpg",
+      "https://images.univmarket.example.com/books/book-32-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_033",
+    "title": "Fluent Python (Luciano Ramalho)",
+    "description": "كتاب متقدم لاحتراف لغة بايثون وهياكل البيانات الداخلية.",
+    "price": 330,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/books/book-33-main.jpg",
+      "https://images.univmarket.example.com/books/book-33-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_034",
+    "title": "Refactoring: Improving the Design of Existing Code (Martin Fowler)",
+    "description": "كتاب تحسين الكود البرمجي، بحالة كالجديد.",
+    "price": 270,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/books/book-34-main.jpg",
+      "https://images.univmarket.example.com/books/book-34-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_035",
+    "title": "مذكرة مراجعة نهائية - الجبر الخطي والمعادلات التفاضلية",
+    "description": "ملخص شامل مع حل امتحانات السنوات السابقة لجامعة القاهرة.",
+    "price": 75,
+    "currency": "EGP",
+    "category": "Books",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/books/book-35-main.jpg",
+      "https://images.univmarket.example.com/books/book-35-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_036",
+    "title": "Casio fx-991EX ClassWiz Scientific Calculator",
+    "description": "آلة حاسبة علمية أصلية من كاسيو، تدعم المصفوفات والتكامل، بالعلبة.",
+    "price": 750,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-01-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-01-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_037",
+    "title": "Casio fx-991ES Plus Scientific Calculator",
+    "description": "آلة حاسبة كاسيو بحالة ممتازة، بطارية جديدة، مناسبة لكل الكليات العملية.",
+    "price": 550,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-02-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-02-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_038",
+    "title": "Casio fx-82MS Scientific Calculator",
+    "description": "آلة حاسبة عملية للمواد الأساسية والإحصاء، بحالة جيدة جداً.",
+    "price": 320,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-03-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-03-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_039",
+    "title": "Arduino Uno R3 Starter Kit",
+    "description": "طقم أردوينو كامل لمشاريع الإلكترونيات والتخرج (بوردة + أسلاك + حساسات + بريدبورد).",
+    "price": 680,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-04-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-04-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_040",
+    "title": "Raspberry Pi 4 Model B (4GB RAM)",
+    "description": "راسبيري باي 4 مع الكيس والمروحة وكارت ميموري 32 جيجا، استخدم لمشروع تخرج فقط.",
+    "price": 3200,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-05-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-05-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_041",
+    "title": "ESP32 Wi-Fi + Bluetooth Development Board",
+    "description": "بوردة ESP32 جديدة لمشاريع إنترنت الأشياء IoT، لم تستخدم.",
+    "price": 260,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-06-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-06-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_042",
+    "title": "Logitech M185 Wireless Mouse",
+    "description": "ماوس لاسلكي عملي وخفيف للجامعة واللاب توب، بالريسيفر الأصلي.",
+    "price": 380,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-07-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-07-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_043",
+    "title": "Logitech MX Master 2S Wireless Mouse",
+    "description": "ماوس احترافي للمبرمجين والمصممين، بطارية تدوم طويلاً، بحالة ممتازة.",
+    "price": 2100,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-08-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-08-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_044",
+    "title": "Redragon K552 Mechanical Gaming Keyboard",
+    "description": "كيبورد ميكانيكي Red Switch مناسب للكتابة السريعة والبرمجة، إضاءة خلفية.",
+    "price": 1150,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-09-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-09-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_045",
+    "title": "HP 15.6-inch Laptop Charger 65W Original",
+    "description": "شاحن لاب توب HP أصلي سن أزرق 65 وات، يعمل بكفاءة تامة.",
+    "price": 450,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-10-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-10-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_046",
+    "title": "Dell 65W USB-C Laptop Charger",
+    "description": "شاحن ديل تايب سي أصلي سريع، متوافق مع أجهزة Dell و Lenovo الحديثة.",
+    "price": 650,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-11-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-11-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_047",
+    "title": "Anker Soundcore Life Q20 Noise Cancelling Headphones",
+    "description": "سماعة رأس عازلة للضوضاء ممتازة للمذاكرة في المكتبة أو المواصلات.",
+    "price": 1650,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-12-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-12-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_048",
+    "title": "JBL Tune 510BT Wireless On-Ear Headphones",
+    "description": "سماعة بلوتوث خفيفة بطارية 40 ساعة، لون أسود، بحالة جيدة جداً.",
+    "price": 1200,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-13-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-13-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_049",
+    "title": "Kingston 64GB USB 3.2 Flash Drive",
+    "description": "فلاشة كينجستون سريعة لنقل المحاضرات والمشاريع، جديدة متبرشمة.",
+    "price": 240,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-14-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-14-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_050",
+    "title": "SanDisk Ultra 128GB Dual Drive USB-C",
+    "description": "فلاشة مزدوجة تشتغل على الموبايل واللاب توب مباشرة، عملية جداً.",
+    "price": 420,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-15-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-15-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_051",
+    "title": "WD Elements 1TB External Hard Drive",
+    "description": "هارد خارجي 1 تيرا لتخزين الكورسات والبرامج والنسخ الاحتياطي، هيلث 100%.",
+    "price": 1850,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-16-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-16-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_052",
+    "title": "Anker PowerCore 10000mAh Power Bank",
+    "description": "باور بانك أنكر خفيف وسريع الشحن ليوم جامعي طويل، بحالة ممتازة.",
+    "price": 780,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-17-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-17-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_053",
+    "title": "Xiaomi Redmi Buds 4 Active",
+    "description": "سماعة لاسلكية اقتصادية للمحاضرات الأونلاين والمكالمات، بالعلبة.",
+    "price": 620,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-18-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-18-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_054",
+    "title": "TP-Link TL-WN722N USB Wi-Fi Adapter",
+    "description": "أدابتر واي فاي خارجي للكمبيوتر المكتبي أو اللاب توب، يلقط إشارة قوية.",
+    "price": 310,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-19-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-19-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_055",
+    "title": "UGREEN USB-C to HDMI Adapter 4K",
+    "description": "تحويلة تايب سي إلى HDMI لعرض البرزنتيشن ومشاريع التخرج على الشاشات.",
+    "price": 390,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-20-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-20-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_056",
+    "title": "UGREEN 4-Port USB 3.0 Hub",
+    "description": "مشترك USB سريع لتوصيل الماوس والفلاشة والكيبورد في نفس الوقت.",
+    "price": 340,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-21-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-21-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_057",
+    "title": "Wacom One Small Graphics Tablet",
+    "description": "تابلت رسم وكتابة ملاحظات رقمية، ممتاز لحل المسائل وشرح المحاضرات.",
+    "price": 1950,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-22-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-22-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_058",
+    "title": "Digital Multimeter DT830D",
+    "description": "أفوميتر رقمي لقياس الجهد والتيار والمقاومة لمعامل الهندسة والعلوم.",
+    "price": 180,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-23-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-23-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_059",
+    "title": "Breadboard 830 Points + Jumper Wires Set",
+    "description": "لوحة تجارب إلكترونية مع مجموعة أسلاك توصيل، جاهزة للمعامل.",
+    "price": 140,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-24-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-24-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_060",
+    "title": "Logic Analyzer 8 Channel 24MHz",
+    "description": "جهاز تحليل إشارات رقمية لمشاريع الأنظمة المدمجة Embedded Systems.",
+    "price": 360,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-25-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-25-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_061",
+    "title": "Fifine K669B USB Condenser Microphone",
+    "description": "مايك USB احترافي لتسجيل البرزنتيشن والاجتماعات الأونلاين بصوت نقي.",
+    "price": 1350,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-26-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-26-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_062",
+    "title": "Logitech C270 HD Webcam",
+    "description": "كاميرا ويب 720p للامتحانات الأونلاين والاجتماعات، بحالة كالجديدة.",
+    "price": 850,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-27-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-27-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_063",
+    "title": "Samsung T5 500GB Portable SSD",
+    "description": "هارد SSD خارجي فائق السرعة لتشغيل الأنظمة الافتراضية والمشاريع الكبيرة.",
+    "price": 2300,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-28-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-28-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_064",
+    "title": "Baseus 65W GaN Fast Charger",
+    "description": "شاحن سريع 3 مخارج يشحن اللاب توب والموبايل في نفس الوقت.",
+    "price": 980,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-29-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-29-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_065",
+    "title": "LED Ring Light 10-inch with Tripod",
+    "description": "إضاءة دائرية للمذاكرة وتصوير الفيديوهات التعليمية والاجتماعات.",
+    "price": 350,
+    "currency": "EGP",
+    "category": "Electronics",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/electronics/elec-30-main.jpg",
+      "https://images.univmarket.example.com/electronics/elec-30-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_066",
+    "title": "Aluminum Foldable Laptop Stand",
+    "description": "ستاند لاب توب ألومنيوم قابل للطي لرفع الشاشة وتخفيف ألم الرقبة أثناء المذاكرة.",
+    "price": 280,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-01-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-01-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_067",
+    "title": "15.6-inch Water-Resistant Laptop Backpack",
+    "description": "شنطة ظهر للاب توب مقاومة للمطر مع جيب مبطن ومنفذ شحن، مناسبة للجامعة.",
+    "price": 550,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-02-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-02-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_068",
+    "title": "14-inch Padded Laptop Sleeve",
+    "description": "جراب لاب توب مبطن من الداخل لحماية الجهاز داخل الشنطة، لون رمادي.",
+    "price": 190,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-03-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-03-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_069",
+    "title": "Rotring Tikky 0.5mm Mechanical Pencil Set",
+    "description": "قلم سنون روترينج أصلي مع سنون وأستيكة للرسم الهندسي والمحاضرات.",
+    "price": 145,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-04-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-04-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_070",
+    "title": "Engineering Drawing T-Square Ruler 80cm",
+    "description": "مسطرة حرف T للرسم الهندسي لإعدادي هندسة وفنون جميلة، بحالة ممتازة.",
+    "price": 160,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-05-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-05-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_071",
+    "title": "Staedtler Mars Engineering Compass Set",
+    "description": "طقم برجل هندسي ستدلر ألماني كامل بالعلبة، استخدم تيرم واحد فقط.",
+    "price": 340,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-06-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-06-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_072",
+    "title": "Lab Coat (بالطو معمل أبيض قطن)",
+    "description": "بالطو أبيض لمعامل الكيمياء والأحياء والصيدلة، مقاس L، نظيف ومكوي.",
+    "price": 180,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-07-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-07-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_073",
+    "title": "Safety Goggles for Chemistry Lab",
+    "description": "نظارة حماية للعين لمعامل الكيمياء، جديدة لم تستخدم.",
+    "price": 75,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-08-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-08-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_074",
+    "title": "Stainless Steel Thermal Coffee Mug 500ml",
+    "description": "مج حراري يحفظ القهوة ساخنة لمدة 6 ساعات، محكم الغلق داخل الشنطة.",
+    "price": 230,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-09-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-09-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_075",
+    "title": "BPA-Free Sports Water Bottle 1 Liter",
+    "description": "زجاجة مياه رياضية عملية ليوم الجامعة الطويل، لون أزرق داكن.",
+    "price": 110,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-10-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-10-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_076",
+    "title": "Large Extended Desk Mat (80x30 cm)",
+    "description": "ماوس باد كبير يغطي المكتب بالكامل، يمنع انزلاق الكيبورد والماوس.",
+    "price": 170,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-11-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-11-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_077",
+    "title": "USB Rechargeable Clip-On Reading Lamp",
+    "description": "كشاف مذاكرة صغير يتثبت على الكتاب أو المكتب بـ 3 درجات إضاءة.",
+    "price": 135,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-12-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-12-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_078",
+    "title": "Cable Organizer Pouch",
+    "description": "شنطة صغيرة لتنظيم الشواحن والفلاشات والأسلاك داخل شنطة الجامعة.",
+    "price": 120,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-13-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-13-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_079",
+    "title": "A4 Spiral Grid Notebooks Pack (3 Notebooks)",
+    "description": "مجموعة 3 كشاكيل سلك مربعات كبيرة للمحاضرات وحل المسائل.",
+    "price": 150,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-14-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-14-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_080",
+    "title": "Sticky Notes & Page Markers Set",
+    "description": "مجموعة ستيكي نوتس ملونة لتنظيم الكتب والمراجع الدراسية.",
+    "price": 65,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-15-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-15-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_081",
+    "title": "Blue Light Blocking Glasses",
+    "description": "نظارة حماية من الأشعة الزرقاء للشاشات لتقليل إجهاد العين أثناء البرمجة.",
+    "price": 290,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-16-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-16-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_082",
+    "title": "Adjustable Phone & Tablet Desk Holder",
+    "description": "حامل موبايل وتابلت معدني للمكتب لمتابعة المحاضرات المسجلة.",
+    "price": 130,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-17-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-17-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_083",
+    "title": "Velvet Hard Pencil Case Organizer",
+    "description": "مقلمة كبيرة بسوستتين تسع الأقلام والآلة الحاسبة والأدوات الهندسية.",
+    "price": 95,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-18-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-18-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_084",
+    "title": "Laptop Cooling Pad with Dual Fans",
+    "description": "قاعدة تبريد للاب توب بمروحتين هادئتين وإضاءة زرقاء، تعمل بـ USB.",
+    "price": 320,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-19-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-19-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_085",
+    "title": "Whiteboard 40x60 cm with Markers",
+    "description": "سبورة بيضاء صغيرة للمذاكرة وتلخيص القوانين والمخططات في الغرفة.",
+    "price": 210,
+    "currency": "EGP",
+    "category": "Accessories",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/accessories/acc-20-main.jpg",
+      "https://images.univmarket.example.com/accessories/acc-20-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_086",
+    "title": "Wooden Study Desk (120x60 cm)",
+    "description": "مكتب مذاكرة خشب زان متين مع درجين جانبيين، حالة ممتازة جداً.",
+    "price": 1650,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-01-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-01-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_087",
+    "title": "Compact Student Desk with Bookshelf",
+    "description": "مكتب مذاكرة عملي مدمج معه أرفف للكتب، مناسب لغرف السكن الطلابي.",
+    "price": 1400,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-02-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-02-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_088",
+    "title": "Ergonomic Mesh Office Chair",
+    "description": "كرسي مكتب طبي بظهر شبك مريح للجلوس الطويل أمام الكمبيوتر، قابل لتعديل الارتفاع.",
+    "price": 1850,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-03-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-03-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_089",
+    "title": "Swivel Study Chair without Armrests",
+    "description": "كرسي مذاكرة دوار عملي وموفر للمساحة، لون أسود، بحالة جيدة.",
+    "price": 950,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-04-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-04-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_090",
+    "title": "4-Tier Wooden Bookshelf",
+    "description": "مكتبة كتب خشبية 4 أرفف لتنظيم المراجع والكشاكيل، ارتفاع 140 سم.",
+    "price": 850,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-05-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-05-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_091",
+    "title": "Metal 3-Tier Storage Cart with Wheels",
+    "description": "وحدة تخزين معدنية بعجل لتنظيم الأدوات الدراسية والكتب بجانب المكتب.",
+    "price": 520,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-06-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-06-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_101",
+      "name": "أحمد محمود",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_092",
+    "title": "Foldable Bed Laptop Table",
+    "description": "ترابيزة لاب توب ومذاكرة قابلة للطي على السرير مع مكان للمج، بحالة كالجديدة.",
+    "price": 240,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-07-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-07-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_102",
+      "name": "سارة خالد",
+      "faculty": "كلية العلوم",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_093",
+    "title": "Architect Swing Arm Desk Lamp",
+    "description": "أباجورة مكتب بذراع متحرك تثبت على طرف المكتب، إضاءة مريحة للمذاكرة الليلية.",
+    "price": 360,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-08-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-08-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_103",
+      "name": "عمر طارق",
+      "faculty": "كلية الهندسة",
+      "year": 4,
+      "rating": 4.7
+    }
+  },
+  {
+    "id": "prod_094",
+    "title": "Single Wooden Bed Frame (120x200 cm)",
+    "description": "سرير خشب مفرد متين للسكن الطلابي، سهل الفك والتركيب.",
+    "price": 1900,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-09-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-09-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_104",
+      "name": "مريم أشرف",
+      "faculty": "كلية التجارة",
+      "year": 2,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_095",
+    "title": "Orthopedic Single Mattress (120 cm)",
+    "description": "مرتبة طبية نظيفة جداً استخدمت سنة واحدة في سكن طلابي.",
+    "price": 1500,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-10-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-10-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_105",
+      "name": "يوسف إبراهيم",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 3,
+      "rating": 4.6
+    }
+  },
+  {
+    "id": "prod_096",
+    "title": "2-Door Student Wardrobe",
+    "description": "دولاب ملابس خشب ضلفتين بحجم مناسب لغرف الطلاب، بحالة جيدة.",
+    "price": 2200,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-11-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-11-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_106",
+      "name": "نور الدين حسن",
+      "faculty": "كلية العلوم",
+      "year": 4,
+      "rating": 5.0
+    }
+  },
+  {
+    "id": "prod_097",
+    "title": "Bean Bag Chair Large Size",
+    "description": "بين باج كبير مريح للقراءة والاسترخاء بعد الجامعة، قماش وتربروف.",
+    "price": 680,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-12-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-12-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_107",
+      "name": "هدير سامي",
+      "faculty": "كلية الصيدلة",
+      "year": 3,
+      "rating": 4.8
+    }
+  },
+  {
+    "id": "prod_098",
+    "title": "Wall-Mounted Floating Shelves (Set of 2)",
+    "description": "رفين خشب معلقين للحائط لوضع الكتب والديكور فوق المكتب.",
+    "price": 270,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "New",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-13-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-13-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_108",
+      "name": "كريم عادل",
+      "faculty": "كلية الهندسة",
+      "year": 2,
+      "rating": 4.5
+    }
+  },
+  {
+    "id": "prod_099",
+    "title": "Small Shoe Rack (4 Tiers)",
+    "description": "جزامة 4 أرفف خفيفة وعملية لمدخل السكن الطلابي.",
+    "price": 230,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-14-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-14-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_109",
+      "name": "ندى مصطفى",
+      "faculty": "كلية الاقتصاد والعلوم السياسية",
+      "year": 4,
+      "rating": 4.9
+    }
+  },
+  {
+    "id": "prod_100",
+    "title": "Side Coffee Table (50x50 cm)",
+    "description": "ترابيزة جانبية صغيرة خشب، مناسبة لغرف السكن.",
+    "price": 350,
+    "currency": "EGP",
+    "category": "Furniture",
+    "condition": "Used",
+    "images": [
+      "https://images.univmarket.example.com/furniture/furn-15-main.jpg",
+      "https://images.univmarket.example.com/furniture/furn-15-detail.jpg"
+    ],
+    "seller": {
+      "id": "usr_110",
+      "name": "زياد وائل",
+      "faculty": "كلية الحاسبات والذكاء الاصطناعي",
+      "year": 2,
+      "rating": 4.7
+    }
+  }
+]

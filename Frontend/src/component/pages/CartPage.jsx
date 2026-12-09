@@ -1,107 +1,73 @@
+import { useState } from "react";
+import { Link, useOutletContext } from "react-router";
 
-import { useOutletContext } from "react-router";
+export default function CartPage() {
+  const { cart, removeFromCart, clearCart } = useOutletContext();
+  const [error, setError] = useState("");
+  const [workingId, setWorkingId] = useState(null);
+  const totalPrice = cart.reduce((total, item) => total + Number(item.price || 0), 0);
 
-function CartPage() {
-  const {
-    cart,
-    increaseQuantity,
-    decreaseQuantity,
-    removeFromCart,
-  } = useOutletContext();
+  const handleRemove = async (listingId) => {
+    setError("");
+    setWorkingId(listingId);
+    try {
+      await removeFromCart(listingId);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setWorkingId(null);
+    }
+  };
 
-  const totalPrice = cart.reduce(
-    (total, item) => total + Number(item.price) * item.quantity,
-    0
-  );
-
-  const contactSeller = () => {
-    alert("You can contact the sellers here!");
+  const handleClear = async () => {
+    setError("");
+    try {
+      await clearCart();
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
-    <div className="cart-page">
-      <div className="cart-container">
+    <main className="ut-content-page">
+      <div className="ut-content-heading">
+        <p className="eyebrow">YOUR SELECTION</p>
         <h1>My Shopping Cart</h1>
-
-        <p className="cart-subtitle">
-          Review your selected items before contacting sellers.
-        </p>
-
-        {cart.length === 0 ? (
-          <div className="empty-cart">
-            <h2>Your cart is empty!</h2>
-            <p>Add some products to your cart.</p>
-          </div>
-        ) : (
-          <>
-            <div className="cart-items">
-              {cart.map((item) => (
-                <div className="cart-item" key={item.id}>
-
-                  <div className="cart-item-info">
-                    {item.image && (
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="cart-item-image"
-                      />
-                    )}
-
-                    <h3>{item.title}</h3>
-                    <p>{item.price} EGP</p>
-                  </div>
-
-                  <div className="quantity-controls">
-                    <button
-                      onClick={() => decreaseQuantity(item.id)}
-                    >
-                      -
-                    </button>
-
-                    <span>{item.quantity}</span>
-
-                    <button
-                      onClick={() => increaseQuantity(item.id)}
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  <p className="item-total">
-                    {item.price * item.quantity} EGP
-                  </p>
-
-                  <button
-                    className="remove-button"
-                    onClick={() => removeFromCart(item.id)}
-                  >
-                    Remove
-                  </button>
-
-                </div>
-              ))}
-            </div>
-
-            <div className="cart-summary">
-              <h2>Order Summary</h2>
-
-              <div className="total-row">
-                <span>Total:</span>
-                <strong>{totalPrice} EGP</strong>
-              </div>
-
-              <button
-                className="contact-button"
-                onClick={contactSeller}
-              >
-                Contact Sellers
-              </button>
-            </div>
-          </>
-        )}
+        <p>Your cart is connected to your UniTrade account.</p>
       </div>
-    </div>
+      {error && <div className="alert alert-danger">{error}</div>}
+      {cart.length === 0 ? (
+        <div className="up-empty-state">
+          <h3>Your cart is empty</h3>
+          <p>Browse the listings and add an item to your cart.</p>
+          <Link className="btn btn-primary" to="/browse">Browse listings</Link>
+        </div>
+      ) : (
+        <div className="ut-cart-layout">
+          <section className="ut-cart-items">
+            {cart.map((item) => (
+              <article className="ut-cart-item" key={item.cartItemId}>
+                {item.image ? <img src={item.image} alt={item.title} /> : <div className="ut-cart-placeholder">No image</div>}
+                <div className="ut-cart-item-info">
+                  {item.id ? <Link to={`/product/${item.id}`}><h3>{item.title}</h3></Link> : <h3>{item.title}</h3>}
+                  <p>{item.price.toLocaleString()} EGP</p>
+                  <small>{item.isAvailable ? String(item.condition || "").replaceAll("_", " ") : "This listing is no longer available"}</small>
+                </div>
+                <button className="btn btn-outline-danger" type="button" disabled={workingId === item.id || !item.id} onClick={() => handleRemove(item.id)}>
+                  {workingId === item.id ? "Removing..." : "Remove"}
+                </button>
+              </article>
+            ))}
+          </section>
+          <aside className="ut-cart-summary">
+            <h2>Cart Summary</h2>
+            <div className="ut-total-row"><span>Items</span><strong>{cart.length}</strong></div>
+            <div className="ut-total-row"><span>Total</span><strong>{totalPrice.toLocaleString()} EGP</strong></div>
+            <p className="text-muted small">This Backend currently supports cart management only; checkout and payment are not implemented.</p>
+            <button className="btn btn-outline-secondary w-100" type="button" onClick={handleClear}>Clear cart</button>
+          </aside>
+        </div>
+      )}
+    </main>
   );
 }
-
-export default CartPage;

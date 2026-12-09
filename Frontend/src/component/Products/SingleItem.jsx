@@ -1,85 +1,124 @@
-import { useParams, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams, useOutletContext } from "react-router";
+import { api } from "../../services/api";
 
-function SingleItem() {
+export default function SingleItem() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { addToCart } = useOutletContext();
+  const [listing, setListing] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [adding, setAdding] = useState(false);
 
-    const { id } = useParams();
-    const navigate = useNavigate();
+  useEffect(() => {
+    let active = true;
+    api.listings
+      .getById(id)
+      .then((result) => {
+        if (active) setListing(result.listing);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
-    // Get products
-    const products = JSON.parse(
-        localStorage.getItem("unitrade_products") || "[]"
-    );
-
-    // Find selected product
-    const product = products.find(
-        (item) => String(item.id) === id
-    );
-
-    if (!product) {
-        return (
-            <div className="container text-center mt-5">
-                <h2>Product Not Found</h2>
-
-                <button
-                    className="btn btn-primary"
-                    onClick={() => navigate("/Profile")}
-                >
-                    Back to Profile
-                </button>
-            </div>
-        );
+  const handleAddToCart = async () => {
+    setError("");
+    setAdding(true);
+    try {
+      await addToCart(listing);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setAdding(false);
     }
+  };
 
+  if (loading) return <div className="page-state">Loading listing...</div>;
+  if (!listing) {
     return (
-        <div className="container mt-5">
-
-            <button
-                className="btn btn-secondary mb-4"
-                onClick={() => navigate(-1)}
-            >
-                Back
-            </button>
-
-            <div className="card shadow p-4">
-
-                <h2>{product.name}</h2>
-
-                <h4 className="text-primary">
-                    {product.price} EGP
-                </h4>
-
-                <hr />
-
-                <p>
-                    <strong>Category:</strong>
-                    {" "}{product.category}
-                </p>
-
-                <p>
-                    <strong>Description:</strong>
-                    {" "}{product.description}
-                </p>
-
-                <hr />
-
-                <button
-                    className="btn btn-primary me-2"
-                    onClick={() => alert("Added to Cart")}
-                >
-                    Add to Cart
-                </button>
-
-                <button
-                    className="btn btn-outline-primary"
-                    onClick={() => alert("Contact Seller")}
-                >
-                    Contact Seller
-                </button>
-
-            </div>
-
+      <main className="ut-content-page">
+        <div className="alert alert-warning">
+          {error || "Listing not found."}
         </div>
+        <button className="btn btn-primary" onClick={() => navigate("/browse")}>
+          Back to browse
+        </button>
+      </main>
     );
-}
+  }
 
-export default SingleItem;
+  return (
+    <main className="ut-content-page">
+      <button
+        className="btn btn-outline-secondary mb-4"
+        onClick={() => navigate(-1)}
+      >
+        ← Back
+      </button>
+      {error && <div className="alert alert-danger">{error}</div>}
+      <article className="ut-product-detail">
+        <div className="ut-detail-images">
+          {listing.images?.length ? (
+            listing.images.map((image, index) => (
+              <img
+                key={`${image}-${index}`}
+                src={image}
+                alt={`${listing.title} ${index + 1}`}
+              />
+            ))
+          ) : (
+            <div className="ut-detail-placeholder">No images available</div>
+          )}
+        </div>
+        <div className="ut-detail-copy">
+          <p className="eyebrow">UNIVERSITY LISTING</p>
+          <h1>{listing.title}</h1>
+          <div className="ut-detail-price">
+            {Number(listing.price).toLocaleString()} EGP
+          </div>
+          <p>
+            <strong>Condition:</strong>{" "}
+            {String(listing.condition || "").replaceAll("_", " ")}
+          </p>
+          <p>
+            <strong>Status:</strong> {listing.status}
+          </p>
+          <hr />
+          <h2>Description</h2>
+          <p className="description">
+            {listing.description?.split(" ").slice(0, 10).join(" ")}
+            {listing.description?.split(" ").length > 10 && "..."}
+          </p>
+          {listing.status === "active" ? (
+            <button
+              className="btn btn-primary w-100"
+              type="button"
+              onClick={handleAddToCart}
+              disabled={adding}
+            >
+              {adding ? "Adding..." : "Add to Cart"}
+            </button>
+          ) : (
+            <div className="alert alert-secondary">
+              This listing is not available for purchase.
+            </div>
+          )}
+          <Link
+            className="ut-detail-review-link"
+            to={`/reviews/${listing._id}`}
+          >
+            Read reviews or write a review
+          </Link>
+        </div>
+      </article>
+    </main>
+  );
+}

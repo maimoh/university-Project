@@ -2,12 +2,37 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+    <meta name="theme-color" content="#f6f8fc" />
+    <title>UniTrade | University Marketplace</title>
+    <style>
+      html, body { min-height: 100%; margin: 0; background: #f6f8fc; }
+      .startup-fallback {
+        min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        box-sizing: border-box; color: #172033; font-family: system-ui, sans-serif;
+      }
+      .startup-fallback__card {
+        width: min(100%, 620px); padding: 28px; border: 1px solid #d8e0ec;
+        border-radius: 16px; background: white; box-shadow: 0 12px 36px rgba(20,35,60,.08);
+      }
+      .startup-fallback__brand { margin: 0 0 8px; color: #52647d; font-weight: 700; }
+      .startup-fallback__title { margin: 0 0 8px; font-size: 24px; }
+      .startup-fallback__text { margin: 0; line-height: 1.7; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="startup-fallback">
+        <section class="startup-fallback__card">
+          <p class="startup-fallback__brand">UNITRADE</p>
+          <h1 class="startup-fallback__title">Loading UniTrade…</h1>
+          <p class="startup-fallback__text">
+            Waiting for the frontend application to load. If this message stays visible,
+            the browser could not execute the React entry point.
+          </p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
