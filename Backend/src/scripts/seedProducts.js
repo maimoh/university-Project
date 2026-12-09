@@ -2,6 +2,8 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import { CartItemModel } from "../DB/Models/CartItem.model.js";
+import { ReviewModel } from "../DB/Models/Review.model.js";
 
 import { CheckDBConnection } from "../DB/connection.db.js";
 import { CategoryModel } from "../DB/Models/Category.model.js";
@@ -67,6 +69,19 @@ const seed = async () => {
 
   let created = 0;
   let updated = 0;
+  
+if (process.argv.includes("--reset")) {
+  const titles = products.map((p) => p.title);
+
+  const oldIds = await ListingModel.find({
+    $or: [{ isSeeded: true }, { title: { $in: titles } }],
+  }).distinct("_id");
+
+  await CartItemModel.deleteMany({ listingId: { $in: oldIds } });
+  await ReviewModel.deleteMany({ listingId: { $in: oldIds } });
+  const removed = await ListingModel.deleteMany({ _id: { $in: oldIds } });
+  console.log(`Removed ${removed.deletedCount} old listings`);
+}
 
   for (const p of products) {
     const result = await ListingModel.updateOne(
